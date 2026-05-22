@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 720" role="img" aria-labelledby="title desc">
+  <title id="title">街機草地背景</title>
+  <desc id="desc">原創溫暖街機風草地背景</desc>
+  <defs>
+    <linearGradient id="sky" x1="0" x2="0" y1="0" y2="720" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#fff4c7"/>
+      <stop offset=".52" stop-color="#f9b64b"/>
+      <stop offset="1" stop-color="#3f8f2e"/>
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="720" fill="url(#sky)"/>
+  <circle cx="1030" cy="116" r="72" fill="#fff1a8" opacity=".85"/>
+  <path fill="#5aa832" d="M0 456c142-64 281-78 418-42 208 55 330-34 514-6 115 18 205 69 268 126v186H0z"/>
+  <path fill="#3d7f23" d="M0 573c163-49 327-43 493 18 200 72 432-77 707-12v141H0z"/>
+  <path fill="none" stroke="#fff7bd" stroke-linecap="round" stroke-width="14" opacity=".45" d="M91 151c70-47 135-50 195-9M725 166c52-32 104-31 156 3"/>
+</svg>

@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 160" role="img" aria-labelledby="title desc">
+  <title id="title">普通地鼠</title>
+  <desc id="desc">原創棕色可愛地鼠角色</desc>
+  <defs>
+    <linearGradient id="body" x1="38" x2="126" y1="22" y2="148" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#c58a3f"/>
+      <stop offset="1" stop-color="#7c3f18"/>
+    </linearGradient>
+  </defs>
+  <path fill="#5f3418" d="M34 68c-8-23 16-38 30-20 8-13 27-13 36 0 15-18 39-2 30 20l-7 18H41z"/>
+  <path fill="url(#body)" d="M28 88c0-37 23-65 52-65s52 28 52 65v48H28z"/>
+  <path fill="#e8ba78" d="M52 88c0-17 12-31 28-31s28 14 28 31v42H52z"/>
+  <circle cx="60" cy="78" r="8" fill="#231815"/>
+  <circle cx="100" cy="78" r="8" fill="#231815"/>
+  <circle cx="63" cy="75" r="2.8" fill="#fff"/>
+  <circle cx="103" cy="75" r="2.8" fill="#fff"/>
+  <path fill="#3b1f12" d="M72 98c0-5 16-5 16 0 0 6-4 10-8 10s-8-4-8-10z"/>
+  <path fill="none" stroke="#5b2f18" stroke-linecap="round" stroke-width="5" d="M41 100c-14 0-23 9-23 20M119 100c14 0 23 9 23 20"/>
+</svg>

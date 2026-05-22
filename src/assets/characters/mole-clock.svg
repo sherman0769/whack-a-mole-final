@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 160" role="img" aria-labelledby="title desc">
+  <title id="title">時間地鼠</title>
+  <desc id="desc">原創藍色加秒地鼠角色</desc>
+  <defs>
+    <linearGradient id="clockBody" x1="36" x2="126" y1="20" y2="148" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#7dd3fc"/>
+      <stop offset="1" stop-color="#2563eb"/>
+    </linearGradient>
+  </defs>
+  <path fill="#075985" d="M34 68c-8-23 16-38 30-20 8-13 27-13 36 0 15-18 39-2 30 20l-7 18H41z"/>
+  <path fill="url(#clockBody)" d="M28 88c0-37 23-65 52-65s52 28 52 65v48H28z"/>
+  <path fill="#dff8ff" d="M52 88c0-17 12-31 28-31s28 14 28 31v42H52z"/>
+  <circle cx="60" cy="78" r="8" fill="#082f49"/>
+  <circle cx="100" cy="78" r="8" fill="#082f49"/>
+  <path fill="#082f49" d="M72 98c0-5 16-5 16 0 0 6-4 10-8 10s-8-4-8-10z"/>
+  <circle cx="121" cy="45" r="20" fill="#f8fafc" stroke="#075985" stroke-width="6"/>
+  <path fill="none" stroke="#075985" stroke-linecap="round" stroke-width="5" d="M121 34v12l9 7"/>
+</svg>

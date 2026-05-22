@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 160" role="img" aria-labelledby="title desc">
+  <title id="title">金色地鼠</title>
+  <desc id="desc">原創金色高分地鼠角色</desc>
+  <defs>
+    <linearGradient id="gold" x1="38" x2="126" y1="18" y2="148" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#fff7a8"/>
+      <stop offset=".45" stop-color="#facc15"/>
+      <stop offset="1" stop-color="#c76a00"/>
+    </linearGradient>
+  </defs>
+  <path fill="#b45309" d="M34 68c-8-23 16-38 30-20 8-13 27-13 36 0 15-18 39-2 30 20l-7 18H41z"/>
+  <path fill="url(#gold)" d="M28 88c0-37 23-65 52-65s52 28 52 65v48H28z"/>
+  <path fill="#fff0a6" d="M52 88c0-17 12-31 28-31s28 14 28 31v42H52z"/>
+  <circle cx="60" cy="78" r="8" fill="#3b2400"/>
+  <circle cx="100" cy="78" r="8" fill="#3b2400"/>
+  <circle cx="63" cy="75" r="2.8" fill="#fff"/>
+  <circle cx="103" cy="75" r="2.8" fill="#fff"/>
+  <path fill="#6b3a00" d="M72 98c0-5 16-5 16 0 0 6-4 10-8 10s-8-4-8-10z"/>
+  <path fill="#fff7ad" d="m118 31 6 13 14 2-10 10 2 14-12-7-13 7 3-14-10-10 14-2z"/>
+</svg>

@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 96" role="img" aria-labelledby="title desc">
+  <title id="title">地鼠大作戰標誌</title>
+  <desc id="desc">原創地鼠遊戲標誌</desc>
+  <rect width="240" height="96" rx="22" fill="#451a03"/>
+  <ellipse cx="60" cy="71" rx="43" ry="14" fill="#1c1917"/>
+  <path fill="#c47a31" d="M29 59c0-24 14-42 31-42s31 18 31 42v22H29z"/>
+  <path fill="#f0bc76" d="M44 58c0-11 7-20 16-20s16 9 16 20v20H44z"/>
+  <circle cx="51" cy="50" r="4" fill="#1c1917"/>
+  <circle cx="69" cy="50" r="4" fill="#1c1917"/>
+  <path fill="#451a03" d="M55 62c0-4 10-4 10 0s-3 7-5 7-5-3-5-7z"/>
+  <path fill="#facc15" d="M117 24h77v13h-77zM117 49h95v13h-95zM117 74h63v10h-63z"/>
+</svg>
