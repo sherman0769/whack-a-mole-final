@@ -289,9 +289,9 @@ h1 {
 .target-image {
   position: absolute;
   left: 50%;
-  bottom: 10%;
-  width: min(78%, 118px);
-  height: 88%;
+  bottom: 1%;
+  width: min(88%, 142px);
+  height: 105%;
   object-fit: contain;
   transform: translateX(-50%);
   animation: pop .16s ease-out;
@@ -305,6 +305,49 @@ h1 {
   height: 74%;
   bottom: 16%;
   animation: bombPulse .45s ease-in-out infinite alternate;
+}
+
+.hole.gold::after,
+.hole.clock::after {
+  content: '';
+  position: absolute;
+  inset: 7% 10% 13%;
+  z-index: 1;
+  border-radius: 999px;
+  pointer-events: none;
+}
+
+.hole.gold::after {
+  background:
+    radial-gradient(circle at 25% 22%, rgba(255,255,255,.8) 0 6px, transparent 7px),
+    radial-gradient(circle at 74% 29%, rgba(250,204,21,.95) 0 10px, transparent 11px),
+    radial-gradient(circle, rgba(250,204,21,.38), transparent 66%);
+  box-shadow: 0 0 28px rgba(250, 204, 21, .85);
+}
+
+.hole.clock::after {
+  background:
+    radial-gradient(circle at 72% 22%, #eff6ff 0 21px, transparent 22px),
+    conic-gradient(from 0deg at 72% 22%, transparent 0 25%, rgba(37,99,235,.55) 25% 28%, transparent 28% 100%),
+    radial-gradient(circle, rgba(56, 189, 248, .32), transparent 68%);
+  box-shadow: 0 0 24px rgba(37, 99, 235, .55);
+}
+
+.hole.gold .target-image,
+.hole.clock .target-image {
+  z-index: 2;
+}
+
+.hole.gold .target-image {
+  filter: drop-shadow(0 12px 10px rgba(0,0,0,.22)) drop-shadow(0 0 18px rgba(250,204,21,.9)) saturate(1.16);
+}
+
+.hole.clock .target-image {
+  filter: drop-shadow(0 12px 10px rgba(0,0,0,.22)) drop-shadow(0 0 16px rgba(56,189,248,.85)) saturate(1.08);
+}
+
+.hole.hit .target-image {
+  animation: hitPop .34s ease-out;
 }
 
 .hit-feedback {
@@ -389,6 +432,12 @@ h1 {
   100% { opacity: 0; transform: translateX(-50%) translateY(-36px) scale(1.12); }
 }
 
+@keyframes hitPop {
+  0% { transform: translateX(-50%) translateY(0) scale(1); }
+  36% { transform: translateX(-50%) translateY(-8px) scale(1.1, .9) rotate(-3deg); }
+  100% { transform: translateX(-50%) translateY(0) scale(.98) rotate(2deg); }
+}
+
 @media (max-width: 900px) {
   .hero-card {
     grid-template-columns: minmax(0, 1fr) 150px;
@@ -441,8 +490,9 @@ h1 {
     box-shadow: inset 0 9px 15px rgba(0,0,0,.36), 0 6px 0 rgba(63,36,18,.34);
   }
   .target-image {
-    width: 84%;
-    height: 86%;
+    width: 96%;
+    height: 102%;
+    bottom: 0;
   }
   .result-panel {
     inset: auto 16px 16px 16px;

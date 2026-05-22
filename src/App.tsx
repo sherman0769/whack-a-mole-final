@@ -2,13 +2,19 @@ import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import type { MouseEvent } from 'react';
 import { Bomb, Clock, Gamepad2, Pause, Play, RotateCcw, Sparkles, Trophy } from 'lucide-react';
 import moleNormalUrl from './assets/characters/mole-normal.svg';
-import moleGoldUrl from './assets/characters/mole-gold.svg';
-import moleClockUrl from './assets/characters/mole-clock.svg';
+import hitCryUrl from './assets/characters/shimin-mole/hit-cry.png';
+import hitDizzyUrl from './assets/characters/shimin-mole/hit-dizzy.png';
+import hitSquashUrl from './assets/characters/shimin-mole/hit-squash.png';
+import hitStarsUrl from './assets/characters/shimin-mole/hit-stars.png';
+import tauntCuteUrl from './assets/characters/shimin-mole/taunt-cute.png';
+import tauntEyeRollUrl from './assets/characters/shimin-mole/taunt-eye-roll.png';
+import tauntLaughUrl from './assets/characters/shimin-mole/taunt-laugh.png';
+import tauntSmirkUrl from './assets/characters/shimin-mole/taunt-smirk.png';
 import bombUrl from './assets/icons/bomb.svg';
 import hammerUrl from './assets/icons/hammer.svg';
 import logoUrl from './assets/icons/logo.svg';
 import { difficultyConfigs, scoreRules } from './game/config';
-import type { Difficulty, HoleState, MoleKind } from './game/types';
+import type { CharacterExpression, Difficulty, HitExpression, HoleState, MoleKind, TauntExpression } from './game/types';
 import { readHighScore, writeHighScore } from './game/storage';
 
 type GameStatus = 'ready' | 'playing' | 'paused' | 'finished';
@@ -24,11 +30,18 @@ interface HitFeedback {
 const emptyHole = (id: number): HoleState => ({ id, active: false, kind: 'mole', bornAt: 0, ttl: 0, hit: false });
 const randomOf = <T,>(items: T[]) => items[Math.floor(Math.random() * items.length)];
 
-const targetAssets: Record<MoleKind, string> = {
-  mole: moleNormalUrl,
-  gold: moleGoldUrl,
-  clock: moleClockUrl,
-  bomb: bombUrl,
+const tauntExpressions: TauntExpression[] = ['taunt-smirk', 'taunt-laugh', 'taunt-eye-roll', 'taunt-cute'];
+const hitExpressions: HitExpression[] = ['hit-stars', 'hit-squash', 'hit-cry', 'hit-dizzy'];
+
+const characterAssets: Record<CharacterExpression, string> = {
+  'taunt-smirk': tauntSmirkUrl,
+  'taunt-laugh': tauntLaughUrl,
+  'taunt-eye-roll': tauntEyeRollUrl,
+  'taunt-cute': tauntCuteUrl,
+  'hit-stars': hitStarsUrl,
+  'hit-squash': hitSquashUrl,
+  'hit-cry': hitCryUrl,
+  'hit-dizzy': hitDizzyUrl,
 };
 
 const targetLabels: Record<MoleKind, string> = {
@@ -49,6 +62,11 @@ function chooseKind(difficulty: Difficulty): MoleKind {
 
 function createBoard(difficulty: Difficulty): HoleState[] {
   return Array.from({ length: difficultyConfigs[difficulty].holes }, (_, index) => emptyHole(index));
+}
+
+function getTargetImage(hole: HoleState): string {
+  if (hole.kind === 'bomb') return bombUrl;
+  return hole.expression ? characterAssets[hole.expression] : moleNormalUrl;
 }
 
 function App() {
@@ -112,8 +130,9 @@ function App() {
       const progressiveBoost = Math.max(0.62, timeLeftRef.current / config.duration);
       const ttl = Math.round(config.visibleMs * progressiveBoost);
       const kind = chooseKind(difficulty);
+      const expression = kind === 'bomb' ? undefined : randomOf(tauntExpressions);
       return current.map(hole => (
-        hole.id === target.id ? { ...hole, active: true, kind, bornAt: performance.now(), ttl, hit: false } : hole
+        hole.id === target.id ? { ...hole, active: true, kind, expression, bornAt: performance.now(), ttl, hit: false } : hole
       ));
     });
   }, [config.duration, config.maxActive, config.visibleMs, difficulty]);
@@ -168,12 +187,16 @@ function App() {
     const speedBonus = Math.max(0, Math.round((hole.ttl - reaction) / 80));
     feedbackSerial.current += 1;
     const nonce = feedbackSerial.current;
+    const hitExpression = randomOf(hitExpressions);
 
     if (hole.kind === 'bomb') {
       setScore(value => Math.max(0, value - scoreRules.bombPenalty));
       setCombo(0);
       setFeedback({ holeId: hole.id, label: `-${scoreRules.bombPenalty}`, tone: 'bad', nonce });
       setMessage('碰到炸彈！分數扣除，連擊中斷。');
+      setHoles(current => current.map(currentHole => (
+        currentHole.id === hole.id ? emptyHole(currentHole.id) : currentHole
+      )));
     } else {
       const base = scoreRules[hole.kind];
       const nextCombo = combo + 1;
@@ -187,11 +210,12 @@ function App() {
 
       if (hole.kind === 'clock') setTimeLeft(value => value + scoreRules.clockBonusSeconds);
       setMessage(hole.kind === 'gold' ? `金色地鼠！+${gained}` : hole.kind === 'clock' ? `時間地鼠！+${scoreRules.clockBonusSeconds} 秒` : `命中！+${gained}`);
+      setHoles(current => current.map(currentHole => (
+        currentHole.id === hole.id
+          ? { ...currentHole, hit: true, expression: hitExpression, bornAt: performance.now(), ttl: 340 }
+          : currentHole
+      )));
     }
-
-    setHoles(current => current.map(currentHole => (
-      currentHole.id === hole.id ? emptyHole(currentHole.id) : currentHole
-    )));
   };
 
   const accuracyLabel = useMemo(() => {
@@ -261,13 +285,13 @@ function App() {
           {holes.map(hole => (
             <button
               key={hole.id}
-              className={`hole ${hole.active ? 'active' : ''} ${hole.kind}`}
+              className={`hole ${hole.active ? 'active' : ''} ${hole.hit ? 'hit' : ''} ${hole.kind}`}
               onClick={event => hitHole(hole, event)}
               aria-label={hole.active ? `洞口 ${hole.id + 1}，${targetLabels[hole.kind]}` : `洞口 ${hole.id + 1}`}
               type="button"
             >
               <span className="soil"></span>
-              {hole.active && <img className="target-image" src={targetAssets[hole.kind]} alt="" draggable="false" />}
+              {hole.active && <img className="target-image" src={getTargetImage(hole)} alt="" draggable="false" onError={event => { event.currentTarget.src = moleNormalUrl; }} />}
               {feedback?.holeId === hole.id && (
                 <span key={feedback.nonce} className={`hit-feedback ${feedback.tone}`}>{feedback.label}</span>
               )}
